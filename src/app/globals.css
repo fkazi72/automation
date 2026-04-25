@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f2efe6;
+  --foreground: #1e1f22;
+  --panel: #fffaf1;
+  --ink-soft: #4f5155;
+  --accent: #0e7490;
+  --accent-2: #1f7660;
+  --ring: #ca8a04;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% 10%, #d9f2ec 0%, transparent 35%),
+    radial-gradient(circle at 90% 0%, #fceac4 0%, transparent 30%),
+    var(--background);
+  color: var(--foreground);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.app-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.5rem;
+}
+
+.hero,
+.onboarding-card {
+  background: color-mix(in oklab, var(--panel) 92%, white 8%);
+  border: 1px solid #e8dfce;
+  border-radius: 24px;
+  padding: 1.4rem;
+  box-shadow: 0 10px 35px rgb(0 0 0 / 7%);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 0.4rem 0 0.8rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+}
+
+.hero p {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.hero ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #2e3136;
+  line-height: 1.8;
+}
+
+.onboarding-card h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.onboarding-card p {
+  margin: 0.5rem 0 1rem;
+  color: var(--ink-soft);
+}
+
+.onboarding-card {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.onboarding-card label,
+.onboarding-card fieldset {
+  display: grid;
+  gap: 0.4rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.onboarding-card input,
+.onboarding-card textarea,
+.onboarding-card select {
+  border: 1px solid #d8ceb9;
+  border-radius: 12px;
+  padding: 0.68rem 0.75rem;
+  font-size: 0.96rem;
+  background: white;
+}
+
+.onboarding-card textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.onboarding-card input:focus,
+.onboarding-card textarea:focus,
+.onboarding-card select:focus {
+  outline: 2px solid color-mix(in oklab, var(--ring) 75%, transparent 25%);
+  outline-offset: 1px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  border: 1px solid #c5ccbf;
+  background: #f4f7ef;
+  border-radius: 999px;
+  padding: 0.35rem 0.72rem;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.chip.active {
+  border-color: var(--accent-2);
+  background: color-mix(in oklab, var(--accent-2) 15%, white 85%);
+}
+
+.onboarding-card button[type="submit"] {
+  border: 0;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.onboarding-card button[type="submit"]:disabled {
+  filter: grayscale(0.4);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.result {
+  margin: 0;
+  color: #0c4a6e;
+  font-weight: 600;
+}
+
+.form-hint {
+  margin: -0.1rem 0 0;
+  color: #6b5d3b;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 980px) {
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+}
